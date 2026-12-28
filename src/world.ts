@@ -1,3 +1,4 @@
+import { earth } from './earth'
 import { geoGraticule10, geoOrthographic, geoPath, geoDistance, geoContains } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
 import topology from 'world-atlas/countries-110m.json'
@@ -34,8 +35,8 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
     el.appendChild(b)
     return b
   })
-  const paint = () => {
-    projection.rotate([-longitude, -latitude, 0])
+  let render: Awaited<ReturnType<typeof earth>>
+  const paintMap = () => {
     g.clearRect(0, 0, 470, 470)
     const gradient = g.createRadialGradient(145, 92, 8, 235, 235, 221)
     gradient.addColorStop(0, '#99e0df')
@@ -80,6 +81,11 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
     path(sphere)
     g.fillStyle = light
     g.fill()
+  }
+  const paint = (moving = false) => {
+    projection.rotate([-longitude, -latitude, 0])
+    if (render) render(longitude, latitude, moving)
+    else paintMap()
     const visible: { x: number; y: number; button: HTMLButtonElement; name: string }[] = []
     const width = el.clientWidth
     const scale = width / 470
@@ -122,10 +128,10 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
       button.classList.toggle('small', !placed)
     }
   }
-  function turn(x: number, y: number) {
+  function turn(x: number, y: number, moving = false) {
     longitude = ((x + 540) % 360) - 180
     latitude = Math.max(-86, Math.min(86, y))
-    paint()
+    paint(moving)
   }
   let down: { x: number; y: number; lon: number; lat: number } | null = null
   canvas.onpointerdown = (e) => {
@@ -136,13 +142,14 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
   canvas.onpointermove = (e) => {
     if (down) {
       const k = 156 / el.clientWidth
-      turn(down.lon - (e.clientX - down.x) * k, down.lat + (e.clientY - down.y) * k)
+      turn(down.lon - (e.clientX - down.x) * k, down.lat + (e.clientY - down.y) * k, true)
     }
   }
   canvas.onpointerup = (e) => {
     if (!down) return
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y)
     down = null
+    paint()
     if (moved > 6) return
     const r = canvas.getBoundingClientRect()
     const x = ((e.clientX - r.left) * 470) / r.width,
@@ -156,7 +163,10 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
     const area = code && broad('country-' + code)
     if (area) select(area)
   }
-  canvas.onlostpointercapture = () => (down = null)
+  canvas.onlostpointercapture = () => {
+    if (down) paint()
+    down = null
+  }
   canvas.onkeydown = (e) => {
     if (e.key.startsWith('Arrow')) {
       e.preventDefault()
@@ -167,6 +177,18 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
     }
   }
   paint()
+  void earth(el, () => paint())
+    .then((draw) => {
+      if (!draw || !el.isConnected) return
+      render = draw
+      paint()
+      g.clearRect(0, 0, 470, 470)
+    })
+    .catch(() => {
+      el.querySelector('.surface')?.remove()
+      render = undefined
+      paint()
+    })
   const observer = new ResizeObserver(() => {
     if (el.isConnected) paint()
     else observer.disconnect()
@@ -181,7 +203,7 @@ export function world(el: HTMLElement, pins: City[], select: (p: City) => void, 
     function frame(now: number) {
       const t = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.min(1, (now - start) / 580)
       const f = 1 - Math.pow(1 - t, 3)
-      turn(lon + f * delta, lat + f * (p.lat - lat))
+      turn(lon + f * delta, lat + f * (p.lat - lat), t < 1)
       if (t < 1) scroll = requestAnimationFrame(frame)
     }
     frame(start)
