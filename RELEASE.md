@@ -3,18 +3,27 @@
 **Pitch**  
 A map can show a child where you grew up. It takes a person to remember the bike ride for ice cream. Do You Remember? lets families find a childhood moment by place and year, add their own, and ask someone who was there.
 
-## December 27 deployment
+## December 27, 2026 production release
 
-[Open the deployed app](https://amiable-rat-317.convex.site/). This independent Convex development project has a temporary lease until January 1, 2027 at 6:12 p.m. Toronto time unless claimed. All 50 published files matched the local build. The deployed experience was checked on mobile and desktop, including a new visitor following a public invitation. The tests used browser-only memories. No test contributions were sent to the shared bank.
+[Do You Remember?](https://pleasant-mallard-914.convex.site/) runs on an account-owned Convex production deployment in the independent `do-you-remember` project. The original guest link expires. Replace it in saved invitations. Browser memories and withdrawal receipts stay on the origin where they were created. No guest submissions were imported.
+
+Release [7c9829e](https://github.com/Batsirai/remember/commit/7c9829e10e1f4a65dda375ed344c5eb016ff4e6f) passed 13 automated tests. All 54 published files matched the build. Desktop and mobile browser checks covered the Milky Way globe, Harare game, private saving and public invitation. No test stories went into the production queue.
 
 ## Hosting
 
-Target an independent Convex project with **@convex-dev/static-hosting**. The component owns the root of the site's HTTP routes. The app reserves /api for future custom HTTP actions. The Vite client talks to the project's own Convex endpoint. No changes to the AlreadyLoved project, existing /globe Worker or customer data are needed.
+Convex Static Hosting serves the frontend at the site root. The Vite client calls the same deployment’s Convex backend. The AlreadyLoved app and family atlas have separate hosting and data. Merging a pull request does not publish the frontend.
 
-- The configured target is a new hackathon deployment. No existing AlreadyLoved deployment or credentials belong here. Verify the account and isolated target before any release.
-- After authorization, deploy the backend to the isolated development deployment, then run **npm run site:upload** against the same deployment. The uploader builds with the selected deployment's public VITE_CONVEX_URL. Use the resulting HTTPS site for acceptance checks. A temporary unclaimed project has a time limit. Claim it before relying on its URL for judging.
-- An alternative static host can serve dist/ at the origin root using HTTPS. To include the shared bank, build with the separately deployed project's public VITE_CONVEX_URL. A standalone static preview without this endpoint omits the live partner functionality.
-- This version is an intentionally new schema for an isolated project. It must never be deployed over the earlier draft or an existing application containing data without a migration plan.
+Use a signed-in Convex CLI and verify the project and production deployment before releasing. Run these checks from the repository root in a fresh shell.
+
+```sh
+npm ci --ignore-scripts
+export CONVEX_DEPLOYMENT=prod:pleasant-mallard-914
+export VITE_CONVEX_URL=https://pleasant-mallard-914.convex.cloud
+npx convex dashboard --prod --no-open
+npm run check
+```
+
+Confirm that the dashboard points to `do-you-remember` and `pleasant-mallard-914`. Stop if either differs. For approved backend changes, review the schema and migration plan first, then run `npx convex deploy --codegen disable`. For an approved frontend release, upload the tested build from the same shell with `npx static-hosting upload --prod --dist ./dist`. Check the public site and the [Harare invitation](https://pleasant-mallard-914.convex.site/?place=harare&card=bikes&utm_source=friend) after upload.
 
 ## Moderation
 

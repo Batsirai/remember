@@ -1,6 +1,6 @@
 # Do You Remember?
 
-[Open the memory bank](https://amiable-rat-317.convex.site/) · [Try a question from Harare](https://amiable-rat-317.convex.site/?place=harare&card=bikes&utm_source=friend)
+[Open the memory bank](https://pleasant-mallard-914.convex.site/) · [Try a question from Harare](https://pleasant-mallard-914.convex.site/?place=harare&card=bikes&utm_source=friend)
 
 Where did you grow up? What do you remember?
 
@@ -30,7 +30,7 @@ Open http://127.0.0.1:5173/. Without a configured backend the loopback-only Vite
 - **npm run check** runs the test suite, TypeScript and a production build.
 - **npm run index:places** rebuilds the city index, country and continent labels, ISO lookup and server-side validation data from pinned packages. Treat the directory as one snapshot. Migrate existing keys before changing those dependencies.
 - **npm run build** produces dist/. With no VITE_CONVEX_URL a static preview supports exploration, local saves and question sharing. It hides review and server-only follow-ups.
-- **npm run site:upload** is the separate Convex Static Hosting upload step for a configured, authorized development project with the component already deployed. See [release notes](RELEASE.md).
+- **npm run site:upload** is the separate Convex Static Hosting upload step for a configured, authorized development project with the component already deployed. For production, follow the [release notes](RELEASE.md) to verify the destination first.
 
 ## What connects to what
 
