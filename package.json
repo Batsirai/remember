@@ -1,0 +1,40 @@
+{
+  "name": "do-you-remember",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "check": "npm run test && npm run build",
+    "index:places": "node tools/places.mjs",
+    "site:upload": "static-hosting upload --build"
+  },
+  "dependencies": {
+    "@convex-dev/static-hosting": "0.2.2",
+    "@fontsource-variable/fraunces": "6.0.1",
+    "@fontsource-variable/nunito": "6.0.1",
+    "@mastra/core": "1.91.0",
+    "convex": "1.52.0",
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.1",
+    "@types/node": "24.19.5",
+    "@types/topojson-client": "3.1.5",
+    "cities.json": "1.1.67",
+    "convex-test": "0.0.76",
+    "countries-list": "3.4.1",
+    "i18n-iso-countries": "7.14.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.0.18"
+  }
+}

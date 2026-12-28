@@ -1,0 +1,19 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.convex/
+*.pem
+*.key
+# Build and development output
+node_modules/
+.output/
+.tanstack/
+dist/
+coverage/
+*.log
+.DS_Store
+# Local workspace and private family material
+.codex/
+project_sources/
+upload/
