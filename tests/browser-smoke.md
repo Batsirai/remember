@@ -11,3 +11,10 @@ Run the development build with no remote URL and fictional entries. Use a fresh 
 - In My memories, start a separate offer for an existing device entry. The public form must be blank. Require adult consent. An offer is hidden from the feed until approved. Withdraw it in the submitting browser.
 - Match the city fragments in shared/library.ts against the public atlas catalogue. Verify the fallback for an unlisted city. The book action opens a different site.
 - Serve dist/ with no configured cloud endpoint. Confirm the private entry flow works, public controls are hidden and the browser never calls the local test fixture.
+
+## Milky Way view
+
+- At 320, 390, 768 and 1280 CSS pixels, check that the sky fills the hero, the city search opens over the globe and the Harare pin is clickable. Open Harare, then return to the world.
+- Drag from the Atlantic, then release. Confirm the globe stays on screen. Use left and right arrow keys to rotate and verify the pins return to their starting points.
+- Reload with WebGL disabled. Check that the city-light and cloud layers still render on the software globe and Harare remains selectable.
+- Block the Earth texture and reload. Check that the D3 fallback still opens Harare. Unblock the texture afterwards.

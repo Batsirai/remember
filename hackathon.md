@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-27T19:43:38Z
-- **Last updated:** 2026-12-28T03:03:12Z
+- **Last updated:** 2026-12-28T03:20:12Z
 
 ## Partner evidence
 
@@ -40,3 +40,6 @@ The live check used a fictional device entry and inspected the adult permission 
 
 ### 2026-12-27 - working tree
 Confirmed the public repository at [Batsirai/remember](https://github.com/Batsirai/remember) and updated the project link. The release passed all 13 tests and a fresh production build. The hosted app returned HTTP 200.
+
+### 2026-12-27 - working tree
+Added a Milky Way background and a shaded Earth using AlreadyLoved atlas textures. D3 keeps the city pins and country tap targets aligned with the rotating globe. Tested the WebGL and software renderers and the untextured fallback locally. The public app link above still points to the earlier release.

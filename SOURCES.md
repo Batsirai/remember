@@ -10,3 +10,5 @@
 - The published [AlreadyLoved atlas catalogue](https://alreadylovedkids.com/globe/places-guide.json) provides 11 verified city destinations. The [family guide](https://alreadylovedkids.com/globe/llms.txt) describes the free bedtime book under Menu. The memory bank uses the public URLs. The catalogue and private atlas data are not bundled.
 - Country and continent relationships come from [countries-list](https://github.com/annexare/Countries) 3.4.1. [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries) 7.14.0 maps numeric borders to country codes. Matching is approximate, especially on small islands and disputed borders. Use text search for places without a tappable polygon.
 - The project registers [Convex Static Hosting](https://www.convex.dev/components/static-hosting) 0.2.2 in convex/convex.config.ts.
+
+The memory bank uses the sky, daylight, city-light and cloud maps from the [AlreadyLoved globe](https://alreadylovedkids.com/globe/). Copies of galaxy-sky.webp, earth.webp, cities.webp and clouds.webp are served locally under public/sky. The new sphere renderer uses the same orthographic orientation as the D3 hit map.

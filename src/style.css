@@ -1485,3 +1485,72 @@ dialog .closer:hover {
   color: #fff;
   background: var(--green);
 }
+
+/* Night sky is confined to the discovery view. Place and memory pages stay on paper. */
+#app:has(.hero) { overflow-x: clip; }
+#app:has(.hero) header {
+  background: #060b1c;
+  border-color: #ffffff19;
+  color: #fffaf0;
+}
+#app:has(.hero) :is(#brand, #explore) { color: #fffaf0; }
+#app:has(.hero) nav .ghost {
+  background: #fffcf512;
+  border-color: #ffffff55;
+  color: #fffaf0;
+}
+#app:has(.hero) nav .ghost:hover { background: #ffffff27; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: 27px 32px;
+  margin-bottom: 32px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    linear-gradient(90deg, #060b1cef 0%, #080d21c9 28%, #090d2030 61%, transparent 95%),
+    linear-gradient(#060b1c 0%, transparent 23%, transparent 70%, #060b1cba 100%),
+    url(/sky/galaxy-sky.webp) 50% 49% / cover no-repeat #060b1c;
+}
+.hero h1, .hero #locate, .hero .shortcuts, .hero .hint { color: #fffaf0; }
+.hero .intro .cap, .hero .shortcuts button { color: #ffe0a2; }
+.hero .intro h1 em { color: #ffbb60; }
+.hero .intro h1 em:after { border-color: #ff6683; }
+.hero .shortcuts button { text-decoration-color: #fa9b7399; }
+.hero .shortcuts button:hover { color: white; }
+.hero .hint { text-shadow: 0 2px 5px #04071a; }
+.hero .intro { position: relative; z-index: 2; }
+.hero .intro .find:focus-within { box-shadow: 0 0 0 3px #ffc47a; }
+.hero :is(canvas,button):focus-visible, #app:has(.hero) header button:focus-visible {
+  outline: 3px solid #ffcc74;
+  outline-offset: 4px;
+}
+.globe canvas { display: block; filter: none; }
+.globe canvas.surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.globe .point { z-index: 2; box-shadow: 0 0 0 5px #fff9ec45, 0 2px 8px #041332cc; }
+.globe .point:hover, .globe .point:focus { z-index: 3; }
+.globe .point span { background: #fffcf6f5; box-shadow: 0 2px 10px #020a1e6b; }
+.globe .rings {
+  inset: 4.7%;
+  border: none;
+  box-shadow: 0 0 8px 2px #8fd6ffb3, 0 0 29px 6px #3889ee85, 0 0 84px 20px #3651a160;
+}
+.rings::before, .rings::after { content: none; }
+@media(max-width:720px) {
+  .hero { padding-block: 24px; margin-bottom: 22px; }
+  .hero::before {
+    background:
+      linear-gradient(180deg,#060b1c 0%, #080d21bf 28%, transparent 59%, #060b1c22 82%, #060b1c 100%),
+      url(/sky/galaxy-sky.webp) 50% 80% / auto 74% no-repeat #060b1c;
+  }
+  .hero .globe { width: min(88%,350px); }
+  .hero .hint { margin-top: 4px; }
+}
